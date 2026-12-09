@@ -1,4 +1,7 @@
 from dataclasses import dataclass
+from copy import deepcopy
+import json
+from pathlib import Path
 
 
 class SplitError(ValueError):
@@ -23,7 +26,10 @@ def load_dev_trace(path: str) -> list[dict]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Tác vụ và trace.
     """
-    raise NotImplementedError("TODO T1: load_dev_trace")
+    rows = [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
+    if any(not isinstance(row, dict) or row.get("split") != "dev" for row in rows):
+        raise SplitError("Chỉ được phân tích trace dev")
+    return rows
 
 
 def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
@@ -38,4 +44,22 @@ def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Hàm học viên.
     """
-    raise NotImplementedError("TODO T1: cluster_failures")
+    if type(min_size) is not int or min_size < 1:
+        raise ValueError("min_size phải là số nguyên dương")
+    groups = {}
+    for row in rows:
+        if row.get("split") != "dev":
+            raise SplitError("Chỉ được phân tích trace dev")
+        if row.get("passed") or not row.get("failed_tags"):
+            continue
+        key = f"{row['family']}:{row['failed_tags'][0]}"
+        group = groups.setdefault(key, {"ids": set(), "events": []})
+        group["ids"].add(row["task_id"])
+        for event in row.get("events", []):
+            if event.get("type") == "test_result":
+                evidence = {"task_id": row["task_id"], "split": "dev", "event": deepcopy(event)}
+                if evidence not in group["events"]:
+                    group["events"].append(evidence)
+    return [Cluster(key, sorted(group["ids"]), sorted(group["events"], key=lambda e: (e["task_id"], json.dumps(e["event"], sort_keys=True))))
+            for key, group in sorted(groups.items())
+            if len(group["ids"]) >= min_size and len(group["events"]) >= 2]
