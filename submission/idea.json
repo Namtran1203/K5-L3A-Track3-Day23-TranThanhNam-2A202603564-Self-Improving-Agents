@@ -1,8 +1,12 @@
 {
-  "target_cluster": "_(điền)_",
-  "hypothesis": "_(điền)_",
-  "lesson": "_(điền)_",
-  "evidence_task_ids": [],
-  "predicted_delta_pp": null,
-  "predicted_token_change_pct": null
+  "evidence_task_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0",
+    "dev-chunk-f227677edf"
+  ],
+  "hypothesis": "Các bản vá dev qua ví dụ công khai nhưng bỏ sót điều kiện biên được ghi trong issue; thêm nhắc việc giữ đầy đủ hợp đồng cho ba nhóm lỗi lặp.",
+  "lesson": "When chunking, reject empty input and nonpositive sizes, and retain the final partial batch. For deduplication, keep encounter order while supporting list-valued items, reversal and the configured sentinel. For moving averages, reject a nonpositive window or a window longer than the input, including empty input.",
+  "predicted_delta_pp": 10,
+  "predicted_token_change_pct": 10,
+  "target_cluster": "chunk:edge_empty"
 }
