@@ -4,9 +4,9 @@
 
 | Mục | Ghi nhận |
 |---|---|
-| Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
-| Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
+| Mode và model thực dùng | Core mock offline, Python 3.12.16 trong Docker Linux; tên model và usage được ghi bởi runner. Không gọi API live. |
+| Lý do chọn ngưỡng trước val | Giữ ngưỡng mẫu: tăng ròng ít nhất 4/40 bài (10 pp), tối đa 2 bài hỏng, không hỏng protected và không critical; tăng token tối đa 20%. Đây là mức tăng có ý nghĩa vận hành nhưng vẫn giới hạn hồi quy và context. Không bắt buộc significance vì val nhỏ; vẫn báo p với alpha tham chiếu 0,10 và CI 90%. Smoke bắt buộc 3/3. Chốt và commit trước khi tạo ứng viên và xem val; không thay ngưỡng theo kết quả. |
+| Có dùng ứng viên mẫu hoặc sửa tay không | Không dùng ứng viên mẫu; ý tưởng do Codex hỗ trợ từ issue và trace dev, CLI tạo snapshot và diff. Không sửa tay snapshot hay bằng chứng sau khóa. |
 
 ## Bảng từ bằng chứng
 
